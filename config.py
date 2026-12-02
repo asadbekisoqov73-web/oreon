@@ -1,8 +1,9 @@
-"""Configuration loaded from environment."""
+"""Environment-backed configuration."""
 import os
 from dataclasses import dataclass
 from dotenv import load_dotenv
 load_dotenv()
+
 @dataclass(frozen=True)
 class Settings:
     BOT_TOKEN: str = os.getenv("BOT_TOKEN", "")
