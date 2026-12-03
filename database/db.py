@@ -1,7 +1,6 @@
-"""Async SQLAlchemy setup and database helpers."""
+"""Async SQLAlchemy setup. Seed demo catalog and refresh its editable display fields."""
 from pathlib import Path
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine, AsyncSession
-from sqlalchemy import select
 from config import settings
 from database.models import Base, Product
 from catalog import PRODUCTS
@@ -21,6 +20,11 @@ async def init_db() -> None:
         await conn.run_sync(Base.metadata.create_all)
     async with Session() as session:
         for item in PRODUCTS:
-            if not await session.get(Product, item["id"]):
+            product = await session.get(Product, item["id"])
+            if product is None:
                 session.add(Product(**item))
+            else:
+                # Refresh descriptive seed data but leave admin-edited price and stock intact.
+                for key in ("name_uz", "name_ru", "description_uz", "description_ru", "weight", "category", "image"):
+                    setattr(product, key, item[key])
         await session.commit()
