@@ -1,5 +1,10 @@
 {
   "buildCommand": "",
   "framework": null,
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" }
+  ]
 }
